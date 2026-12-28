@@ -30,7 +30,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        # The Intel Macs build both Mac versions. The Apple chip ones often have a long queue.
+        os: [macos-15-intel, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -47,8 +48,9 @@ jobs:
         working-directory: unix
         run: |
           if [ "$RUNNER_OS" = macOS ]; then
-            codesign --verify --deep "dist/mac-arm64/$APP.app"
-            "dist/mac-arm64/$APP.app/Contents/MacOS/$APP" --selftest "$RUNNER_TEMP/test.txt" || { cat "$RUNNER_TEMP/test.txt"; exit 1; }
+            codesign --verify --deep "dist/mac-arm64/$APP.app" "dist/mac/$APP.app"
+            dir=mac; if [ "$(uname -m)" = arm64 ]; then dir=mac-arm64; fi
+            "dist/$dir/$APP.app/Contents/MacOS/$APP" --selftest "$RUNNER_TEMP/test.txt" || { cat "$RUNNER_TEMP/test.txt"; exit 1; }
           else
             sudo apt-get install -y "./dist/$APP-linux-x64.deb" xvfb > /dev/null
             xvfb-run -a "/opt/$APP/$(echo "$APP" | tr A-Z a-z)" --selftest "$RUNNER_TEMP/test.txt" || { cat "$RUNNER_TEMP/test.txt"; exit 1; }
