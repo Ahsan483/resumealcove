@@ -1,0 +1,9 @@
+/app/
+/bin/
+/obj/
+/out/
+/.inno/
+/unix/node_modules/
+/unix/dist/
+/unix/www/
+/unix/icon.png
