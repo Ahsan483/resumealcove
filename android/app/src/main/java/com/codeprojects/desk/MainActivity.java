@@ -270,16 +270,17 @@ public class MainActivity extends Activity {
 
     /** Used by smoke-test.sh, and only on phones with USB debugging on. It opens the sample data and saves a file. */
     private void test() {
+        boolean pages = id.equals("pdfalcove"), colors = id.equals("coloralcove");
         String click = "(t)=>[...document.querySelectorAll('button')].find((b)=>b.textContent.includes(t))?.click()";
-        web.postDelayed(() -> web.evaluateJavascript("(" + click + ")('sample data')", null), 8000);
-        web.postDelayed(() -> web.evaluateJavascript(id.equals("pagesdesk") ? "(" + click + ")('Save PDF')" : "cpSave('test.txt','text/plain',btoa('test'))", null), 13000);
+        web.postDelayed(() -> web.evaluateJavascript("(" + click + (colors ? ")('sample picture')" : ")('sample data')"), null), 8000);
+        web.postDelayed(() -> web.evaluateJavascript(pages ? "(" + click + ")('Save PDF')" : colors ? "(" + click + ")('Save');setTimeout(()=>(" + click + ")('Save picture'),500)" : "cpSave('test.txt','text/plain',btoa('test'))", null), 13000);
         web.postDelayed(() -> web.evaluateJavascript("document.querySelector('.aw-main')?.innerText.slice(0,200)", (text) -> {
             int backups = 0;
             try (Cursor c = getContentResolver().query(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), null,
                     MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?", new String[] {id + "-____-__-__.json"}, null)) {
                 if (c != null) backups = c.getCount();
             }
-            boolean ok = text.length() > 10 && !saved.isEmpty() && backups == (id.equals("pagesdesk") ? 0 : 1);
+            boolean ok = text.length() > 10 && !saved.isEmpty() && backups == (pages || colors ? 0 : 1);
             Log.i("CPSELFTEST", (ok ? "PASS" : "FAIL") + " saved=" + saved + " backups=" + backups + " text=" + text);
         }), 22000);
     }

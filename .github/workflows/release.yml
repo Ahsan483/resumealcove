@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 env:
-  APP: ApplyDesk
+  APP: ResumeAlcove
 jobs:
   windows:
     runs-on: windows-latest

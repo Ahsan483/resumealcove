@@ -37,6 +37,24 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; File names change with each version.
 Type: filesandordirs; Name: "{app}\www"
+; The apps had other names until 29 December 2026.
+#if AppName == "PayslipAlcove"
+  #define FirstName "PayslipDesk"
+#endif
+#if AppName == "ResumeAlcove"
+  #define FirstName "ApplyDesk"
+#endif
+#if AppName == "PDFAlcove"
+  #define FirstName "PagesDesk"
+#endif
+#if AppName == "ColorAlcove"
+  #define FirstName "ColorxChange"
+#endif
+#ifdef FirstName
+Type: files; Name: "{app}\{#FirstName}.*"
+Type: files; Name: "{autoprograms}\{#FirstName}.lnk"
+Type: files; Name: "{autodesktop}\{#FirstName}.lnk"
+#endif
 
 [Files]
 Source: "app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

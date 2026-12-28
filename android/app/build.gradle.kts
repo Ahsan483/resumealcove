@@ -1,4 +1,4 @@
-// The phone version: the files from /www in a WebView. Build: gradle assembleRelease -PappName=PagesDesk
+// The phone version: the files from /www in a WebView. Build: gradle assembleRelease -PappName=PDFAlcove
 // A release needs the signing key of the app (CP_KEYSTORE and its passwords). Without it the build is only for tests.
 plugins { id("com.android.application") }
 

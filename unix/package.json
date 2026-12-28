@@ -1,9 +1,9 @@
 {
-  "name": "applydesk",
-  "productName": "ApplyDesk",
-  "version": "1.1.0",
+  "name": "resumealcove",
+  "productName": "ResumeAlcove",
+  "version": "1.2.0",
   "description": "Write your resume, check it against the job, and track where you applied.",
-  "homepage": "https://www.codeprojectsofficial.com/tools/applydesk",
+  "homepage": "https://www.codeprojectsofficial.com/tools/resumealcove",
   "author": {
     "name": "Code Projects",
     "email": "codeprojectsofficial@gmail.com"
@@ -16,7 +16,7 @@
     "electron-builder": "26.18.0"
   },
   "build": {
-    "appId": "com.codeprojectsofficial.applydesk",
+    "appId": "com.codeprojectsofficial.resumealcove",
     "copyright": "Code Projects",
     "files": [
       "main.js",

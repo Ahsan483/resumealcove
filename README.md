@@ -1,12 +1,12 @@
-# ApplyDesk: free resume builder and job tracker
+# ResumeAlcove: free resume builder and job tracker
 
 Write your resume, compare it with a job post while you type, and keep every application in one list. It opens in the browser, and your resume stays on your device.
 
-**[Open it in the browser](https://www.codeprojectsofficial.com/apps/applydesk)** or [download it](#download). Free, No sign-up, PDF and Word, Works offline.
+**[Open it in the browser](https://www.codeprojectsofficial.com/apps/resumealcove)** or [download it](#download). Free, No sign-up, PDF and Word, Works offline.
 
-Made by [Code Projects](https://www.codeprojectsofficial.com). More about it: [ApplyDesk on codeprojectsofficial.com](https://www.codeprojectsofficial.com/tools/applydesk).
+Made by [Code Projects](https://www.codeprojectsofficial.com). More about it: [ResumeAlcove on codeprojectsofficial.com](https://www.codeprojectsofficial.com/tools/resumealcove).
 
-![The ApplyDesk resume editor with the job match beside it](docs/applydesk-editor.webp)
+![The ResumeAlcove resume editor with the job match beside it](docs/resumealcove-editor.webp)
 
 ## What it does
 
@@ -17,20 +17,20 @@ Made by [Code Projects](https://www.codeprojectsofficial.com). More about it: [A
 - **PDF and Word:** Save a PDF with real text, or a Word file if the employer asks for one.
 - **Job tracker:** Save the post, the resume you sent, the status and the date to follow up.
 
-![A list of job applications with status and follow-up dates](docs/applydesk-jobs.webp)
+![A list of job applications with status and follow-up dates](docs/resumealcove-jobs.webp)
 
 ## Download
 
 | System | File | First start |
 |---|---|---|
-| Windows 10 and 11 | [ApplyDeskSetup.exe](https://github.com/Ahsan483/applydesk/releases/latest/download/ApplyDeskSetup.exe) | If Windows shows "Windows protected your PC", choose More info, then Run anyway. |
-| Mac with Apple chip | [ApplyDesk-mac-arm64.dmg](https://github.com/Ahsan483/applydesk/releases/latest/download/ApplyDesk-mac-arm64.dmg) | Drag it to Applications and open it. Then go to System Settings, Privacy & Security, Open Anyway. |
-| Mac with Intel chip | [ApplyDesk-mac-x64.dmg](https://github.com/Ahsan483/applydesk/releases/latest/download/ApplyDesk-mac-x64.dmg) | The same. |
-| Ubuntu, Debian, Mint | [ApplyDesk-linux-x64.deb](https://github.com/Ahsan483/applydesk/releases/latest/download/ApplyDesk-linux-x64.deb) | `sudo apt install ./ApplyDesk-linux-x64.deb` |
-| Other Linux | [ApplyDesk-linux-x64.AppImage](https://github.com/Ahsan483/applydesk/releases/latest/download/ApplyDesk-linux-x64.AppImage) | Make it executable, then open it. |
-| Android, iPhone, Chromebook | [Open the app](https://www.codeprojectsofficial.com/apps/applydesk) | Use "Install the app" in Chrome, or Share and Add to Home Screen on an iPhone. |
+| Windows 10 and 11 | [ResumeAlcoveSetup.exe](https://github.com/Ahsan483/resumealcove/releases/latest/download/ResumeAlcoveSetup.exe) | If Windows shows "Windows protected your PC", choose More info, then Run anyway. |
+| Mac with Apple chip | [ResumeAlcove-mac-arm64.dmg](https://github.com/Ahsan483/resumealcove/releases/latest/download/ResumeAlcove-mac-arm64.dmg) | Drag it to Applications and open it. Then go to System Settings, Privacy & Security, Open Anyway. |
+| Mac with Intel chip | [ResumeAlcove-mac-x64.dmg](https://github.com/Ahsan483/resumealcove/releases/latest/download/ResumeAlcove-mac-x64.dmg) | The same. |
+| Ubuntu, Debian, Mint | [ResumeAlcove-linux-x64.deb](https://github.com/Ahsan483/resumealcove/releases/latest/download/ResumeAlcove-linux-x64.deb) | `sudo apt install ./ResumeAlcove-linux-x64.deb` |
+| Other Linux | [ResumeAlcove-linux-x64.AppImage](https://github.com/Ahsan483/resumealcove/releases/latest/download/ResumeAlcove-linux-x64.AppImage) | Make it executable, then open it. |
+| Android, iPhone, Chromebook | [Open the app](https://www.codeprojectsofficial.com/apps/resumealcove) | Use "Install the app" in Chrome, or Share and Add to Home Screen on an iPhone. |
 
-The warnings appear because the installers are not signed with a paid certificate. GitHub builds them from this repository, and you can follow each build under [Actions](https://github.com/Ahsan483/applydesk/actions). Each release has a checksum list.
+The warnings appear because the installers are not signed with a paid certificate. GitHub builds them from this repository, and you can follow each build under [Actions](https://github.com/Ahsan483/resumealcove/actions). Each release has a checksum list.
 
 ## How it works
 
@@ -72,7 +72,7 @@ Your files and data stay on your device. The installed program goes online only 
 
 ## Help and ideas
 
-Open an [issue](https://github.com/Ahsan483/applydesk/issues), or use the help page in the app. Please do not post private documents or real salary data.
+Open an [issue](https://github.com/Ahsan483/resumealcove/issues), or use the help page in the app. Please do not post private documents or real salary data.
 
 ## Licence
 

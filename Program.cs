@@ -22,6 +22,8 @@ static class Program
 {
     public static readonly string Name = Application.ProductName;
     public static readonly string Id = Name.ToLowerInvariant();
+    /// <summary>The first name of an app that was renamed. Its saved data still belongs to that name.</summary>
+    public static readonly string FirstName = Name switch { "PayslipAlcove" => "PayslipDesk", "ResumeAlcove" => "ApplyDesk", _ => Name };
     public static readonly string Folder = AppDomain.CurrentDomain.BaseDirectory;
 
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
@@ -66,7 +68,7 @@ sealed class MainForm : Form
     const int BackupsToKeep = 30;
 
     // Saved data belongs to this address. Changing it would make every user start empty.
-    static readonly string Origin = "https://" + Program.Id + ".example";
+    static readonly string Origin = "https://" + Program.FirstName.ToLowerInvariant() + ".example";
     static readonly string Www = Path.GetFullPath(Path.Combine(Program.Folder, "www"));
 
     static readonly Dictionary<string, string> Types = new(StringComparer.OrdinalIgnoreCase)
@@ -83,7 +85,7 @@ sealed class MainForm : Form
     public bool TestPassed { get; private set; }
 
     string DataFolder => testFile == null
-        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Code Projects", Program.Name)
+        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Code Projects", Program.FirstName)
         : testFile + ".data";
 
     string BackupFolder => testFile == null
@@ -216,7 +218,7 @@ sealed class MainForm : Form
             unsaved = await Task.WhenAny(answer, Task.Delay(2000)) == answer && answer.Result == "true";
         }
         catch (Exception) { /* the page is gone: nothing to ask */ }
-        if (unsaved && MessageBox.Show(this, "You have pages that are not saved. Close anyway?", Program.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+        if (unsaved && MessageBox.Show(this, "You have changes that are not saved. Close anyway?", Program.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
         FormClosing -= AskBeforeClosing;
         Close();
     }
@@ -232,12 +234,12 @@ sealed class MainForm : Form
                 await Task.Delay(250);
                 text = (await view.CoreWebView2.ExecuteScriptAsync(script)).Trim('"');
             }
-            await view.CoreWebView2.ExecuteScriptAsync("[...document.querySelectorAll('button')].find(b => b.textContent.includes('sample data'))?.click()");
+            await view.CoreWebView2.ExecuteScriptAsync("[...document.querySelectorAll('button')].find(b => /sample (data|picture)/.test(b.textContent))?.click()");
             await Task.Delay(2000);
             var after = await view.CoreWebView2.ExecuteScriptAsync(script);
             var backups = Directory.Exists(BackupFolder) ? Directory.GetFiles(BackupFolder, "*.json").Length : 0;
-            // PagesDesk keeps no data, so it makes no backup.
-            TestPassed = text.StartsWith(Program.Name, StringComparison.Ordinal) && after.Trim('"') != text && backups == (Program.Id == "pagesdesk" ? 0 : 1);
+            // PDFAlcove and ColorAlcove keep no data, so they make no backup.
+            TestPassed = text.StartsWith(Program.Name, StringComparison.Ordinal) && after.Trim('"') != text && backups == (Program.Id is "pdfalcove" or "coloralcove" ? 0 : 1);
             text += "\nafter the sample: " + after + "\nbackups: " + backups + "\npassed: " + TestPassed;
         }
         catch (Exception e) { text += "\n" + e; }

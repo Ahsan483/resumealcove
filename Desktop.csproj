@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- One window for every free app. Build it with -p:AppName=PayslipDesk (see build.ps1). -->
+  <!-- One window for every free app. Build it with -p:AppName=PayslipAlcove (see build.ps1). -->
   <PropertyGroup>
-    <AppName Condition="'$(AppName)' == ''">PayslipDesk</AppName>
+    <AppName Condition="'$(AppName)' == ''">PayslipAlcove</AppName>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>

@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
 env:
-  APP: ApplyDesk
+  APP: ResumeAlcove
 jobs:
   test:
     runs-on: ubuntu-latest
