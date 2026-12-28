@@ -4,6 +4,8 @@ Write your resume, compare it with a job post while you type, and keep every app
 
 **[Open it in the browser](https://www.codeprojectsofficial.com/apps/applydesk)** or [download it](#download). Free, No sign-up, PDF and Word, Works offline.
 
+Made by [Code Projects](https://www.codeprojectsofficial.com). More about it: [ApplyDesk on codeprojectsofficial.com](https://www.codeprojectsofficial.com/tools/applydesk).
+
 ![The ApplyDesk resume editor with the job match beside it](docs/applydesk-editor.webp)
 
 ## What it does
@@ -57,6 +59,12 @@ Files with columns, tables or text boxes are hard to split into parts. Check eac
 
 **Can I install it and use it offline?**
 Yes. There are installers for Windows, Mac and Linux. On a Chromebook or Android phone, open the app in Chrome and use "Install the app". On an iPhone, use Share, then Add to Home Screen. After you have opened it once online, it also opens without a connection.
+
+## Guides
+
+- [How to keep a different resume for each job](https://www.codeprojectsofficial.com/blog/resume-versions-for-each-job)
+- [How to edit a resume when you only have the PDF](https://www.codeprojectsofficial.com/blog/edit-a-resume-pdf)
+- [ATS resume checklist](https://www.codeprojectsofficial.com/blog/ats-resume-checklist)
 
 ## Privacy
 
