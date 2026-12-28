@@ -1,9 +1,10 @@
-# Builds the installers. Pushing a version tag (v1.0.0) also publishes them as a release.
+# Pushing a version tag (v1.0.0) builds the installers, tries them and publishes them as a release.
+# Started by hand, it builds and tries them only.
 name: Release
 on:
   push:
-    branches: [main]
     tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: write
 env:
