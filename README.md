@@ -1,6 +1,6 @@
 # ResumeAlcove: free resume builder and job tracker
 
-Write your resume, compare it with a job post while you type, and keep every application in one list. It opens in the browser, and your resume stays on your device.
+ResumeAlcove is a free resume builder. It compares your resume with a job post while you type and keeps a list of the jobs you applied for. Your resume stays on your device.
 
 **[Open it in the browser](https://www.codeprojectsofficial.com/apps/resumealcove)** or [download it](#download). Free, No sign-up, PDF and Word, Works offline.
 
